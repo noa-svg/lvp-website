@@ -30,7 +30,9 @@
     };
     /* Access never depends on the endpoint, but leaving the page cancels the request:
        wait for the answer (at most 4 seconds), then go to the letters either way. */
-    try { sessionStorage.setItem("lvpLettersAccess", "1"); } catch (x) {}
+    /* A passed gate holds for 30 days in every tab; the page heads of /letters/ and
+       /investor-letters/ read the same key. Bump ".v1" to ask everyone again. */
+    try { localStorage.setItem("lvpLettersAccess.v1", String(Date.now() + 30 * 864e5)); } catch (x) {}
     var gone = false;
     var go = function () { if (gone) return; gone = true; location.href = "/letters/"; };
     var btn = form.querySelector("button[type=submit]");
