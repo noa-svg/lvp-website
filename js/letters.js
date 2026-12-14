@@ -1,7 +1,7 @@
 /* Renders /letters/letters.json. Access is checked in the page head too. */
 (function () {
   "use strict";
-  try { if (sessionStorage.getItem("lvpLettersAccess") !== "1") { location.replace("/investor-letters/"); return; } }
+  try { if (!(+localStorage.getItem("lvpLettersAccess.v1") > Date.now())) { location.replace("/investor-letters/"); return; } }
   catch (x) { location.replace("/investor-letters/"); return; }
   var root = document.getElementById("letters-list");
   /* Desktop column pitch and centre offset per number of letters in a year (measured on the live page). */
